@@ -3,6 +3,8 @@
 <?php if (!empty($_SESSION['id_user'])): ?>
 <?php if (($_SESSION['role'] ?? '') === 'admin'): ?>
     <a href="admin.php">Dashboard Admin</a>
+<?php elseif (($_SESSION['role'] ?? '') === 'customer'): ?>
+    <a href="pesanan_saya.php">Pesanan Saya</a>
 <?php endif; ?>
     <span class="sapaan-akun">
         Hai,

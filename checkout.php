@@ -186,19 +186,15 @@ $tarif = $state['tarif'] ?? null;
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Checkout — CL Collection</title>
     <link rel="stylesheet" href="style.css">
-    <style>
-        .checkout { max-width: 760px; padding-block: 32px 64px; }
-        .checkout section { margin-block: 20px; padding: 20px; border: 1px solid #efd2dd; border-radius: 14px; background: #fff; }
-        .checkout form, .checkout label { display: grid; gap: 8px; }
-        .checkout form { margin-top: 14px; }
-        .checkout input, .checkout select, .checkout textarea { width: 100%; padding: 10px; font: inherit; border: 1px solid #a58a96; border-radius: 6px; }
-        .checkout button { justify-self: start; border: 0; padding: 10px 16px; border-radius: 6px; color: white; background: #86274c; font: inherit; cursor: pointer; }
-        .checkout a { text-decoration: underline; }
-        .checkout ul { margin-left: 20px; }
-        .checkout-error { color: #9b2135; margin-top: 12px; }
-    </style>
+    <link rel="stylesheet" href="pesanan.css">
 </head>
-<body>
+<body class="halaman-pesanan">
+<header class="bar-pesanan">
+    <div class="container">
+        <a class="merek-pesanan" href="index.php">CL Collection</a>
+        <a href="pesanan_saya.php">Pesanan Saya</a>
+    </div>
+</header>
 <main class="container checkout">
     <p><a href="keranjang.php">Kembali ke keranjang</a></p>
     <h1>Checkout</h1>
@@ -211,7 +207,7 @@ $tarif = $state['tarif'] ?? null;
             <h2>Pesanan berhasil dibuat</h2>
             <p>Nomor invoice <strong><?= hCheckout($invoice) ?></strong></p>
             <p>Status pesanan <strong>Menunggu pembayaran</strong></p>
-            <a href="katalog.php">Kembali ke katalog</a>
+            <a href="pesanan_saya.php">Lihat Pesanan Saya</a>
         </section>
     <?php elseif ($ringkasan !== null): ?>
         <section>
