@@ -410,6 +410,7 @@ foreach ($isiKeranjang as $item) {
                     Barang di keranjang belum dipesan dan belum mengurangi stok.
                 </p>
 
+                <a class="lanjut-belanja" href="checkout.php">Checkout</a>
                 <a class="lanjut-belanja" href="katalog.php">
                     Lanjut Belanja
                 </a>
