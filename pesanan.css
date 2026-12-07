@@ -1,0 +1,149 @@
+.halaman-pesanan {
+    background: #fff7fa;
+}
+
+.bar-pesanan {
+    background: #fff;
+    border-bottom: 1px solid #efd2dd;
+}
+
+.bar-pesanan .container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block: 14px;
+}
+
+.merek-pesanan,
+.checkout h1 {
+    font-family: Georgia, serif;
+}
+
+.merek-pesanan {
+    font-size: 24px;
+    color: var(--pink-dark);
+}
+
+.checkout {
+    max-width: 800px;
+    padding-block: 32px 64px;
+}
+
+.checkout h1 {
+    font-size: clamp(30px, 5vw, 46px);
+}
+
+.checkout section {
+    margin-block: 20px;
+    padding: clamp(16px, 4vw, 28px);
+    border: 1px solid #efd2dd;
+    border-radius: 16px;
+    background: #fff;
+}
+
+.checkout section p {
+    margin-block: 6px;
+}
+
+.checkout form,
+.checkout label {
+    display: grid;
+    gap: 8px;
+}
+
+.checkout form {
+    margin-top: 14px;
+}
+
+.checkout input,
+.checkout select,
+.checkout textarea {
+    width: 100%;
+    padding: 10px;
+    font: inherit;
+    border: 1px solid #a58a96;
+    border-radius: 8px;
+}
+
+.checkout button {
+    justify-self: start;
+    border: 0;
+    padding: 10px 16px;
+    border-radius: 8px;
+    color: #fff;
+    background: #86274c;
+    font: inherit;
+    cursor: pointer;
+}
+
+.checkout a {
+    color: #86274c;
+    text-decoration: underline;
+}
+
+.checkout ul {
+    margin: 10px 0 10px 20px;
+}
+
+.checkout-error {
+    color: #9b2135;
+    margin-top: 12px;
+}
+
+.kartu-pesanan header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: start;
+}
+
+.kartu-pesanan h2 {
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.status-pesanan {
+    padding: 4px 10px;
+    border-radius: 12px;
+    background: #fce8ef;
+    color: #762344;
+}
+
+.kartu-pesanan dl {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 16px;
+    border-top: 1px solid #efd2dd;
+    padding-top: 12px;
+}
+
+.kartu-pesanan dd {
+    text-align: right;
+}
+.halaman-pesanan {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    background: #fff3f6;
+}
+
+.halaman-pesanan::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 auto;
+    height: 620px;
+    background: url("assets/images/background_butik.png")
+        center / cover no-repeat;
+
+}
+
+@media (max-width: 700px) {
+    .halaman-pesanan::before {
+        height: 540px;
+        background-position: 65% center;
+    }
+}
