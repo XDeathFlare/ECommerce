@@ -118,6 +118,26 @@ try {
         throw new DomainException('Bank tidak ditemukan.');
     }
 
+    // Cegah pembayaran manual pada pesanan Midtrans
+    $stmtMidtrans = $koneksi->prepare(
+        "SELECT id_transaksi
+        FROM pembayaran_midtrans
+        WHERE id_transaksi = ?
+        LIMIT 1 FOR UPDATE"
+    );
+
+    $stmtMidtrans->bind_param('i', $idTransaksi);
+    $stmtMidtrans->execute();
+
+    if ($stmtMidtrans->get_result()->fetch_assoc()) {
+    $stmtMidtrans->close();
+    $koneksi->rollback();
+
+    header('Location: bayar_midtrans.php?id=' . $idTransaksi, true, 303);
+    exit;
+    }
+
+    $stmtMidtrans->close();
     $stmt = $koneksi->prepare(
         "SELECT id_pembayaran, status_pembayaran
          FROM pembayaran
