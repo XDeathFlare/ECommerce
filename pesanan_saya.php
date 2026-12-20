@@ -111,6 +111,12 @@ function rupiahPesanan($nilai): string
                     </dt><dd><?= rupiahPesanan($order['ongkir']) ?></dd>
                     <dt>Total bayar</dt><dd><strong><?= rupiahPesanan($order['total_bayar']) ?></strong></dd>
                 </dl>
+                <?php if ($order['status_pesanan'] === 'menunggu_pembayaran'): ?>
+    <a class="button"
+       href="pembayaran.php?id=<?= (int) $order['id_transaksi'] ?>">
+        Bayar / Lihat Pembayaran
+    </a>
+<?php endif; ?>
             </section>
         <?php endforeach; ?>
     </main>
