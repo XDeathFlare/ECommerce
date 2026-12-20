@@ -113,8 +113,8 @@ function rupiahPesanan($nilai): string
                 </dl>
                 <?php if ($order['status_pesanan'] === 'menunggu_pembayaran'): ?>
     <a class="button"
-       href="pembayaran.php?id=<?= (int) $order['id_transaksi'] ?>">
-        Bayar / Lihat Pembayaran
+        href="bayar_midtrans.php?id=<?= (int)$order['id_transaksi'] ?>">
+        Bayar Sekarang
     </a>
 <?php endif; ?>
             </section>
