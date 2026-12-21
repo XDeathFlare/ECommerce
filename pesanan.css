@@ -147,3 +147,92 @@
         background-position: 65% center;
     }
 }
+/* Filter status pesanan pelanggan */
+
+.filter-pesanan {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 24px 0;
+}
+
+.filter-pesanan a {
+    padding: 10px 16px;
+    border: 1px solid #e8bfd0;
+    border-radius: 24px;
+    background: #fff;
+    color: #a8315b;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.filter-pesanan a:hover {
+    background: #fce5ef;
+}
+
+.filter-pesanan a.aktif {
+    background: #a8315b;
+    border-color: #a8315b;
+    color: #fff;
+}
+
+.kartu-pesanan .status-diproses {
+    background: #fff0d1;
+    color: #805500;
+}
+
+.kartu-pesanan .status-dikirim {
+    background: #e3edff;
+    color: #245ab0;
+}
+
+.kartu-pesanan .status-selesai {
+    background: #dcf5e4;
+    color: #226a38;
+}
+
+.kartu-pesanan .status-dibatalkan {
+    background: #ffe2e2;
+    color: #a12626;
+}
+
+.info-pengiriman {
+    background: #fff5f8;
+    border: 1px solid #efcbd8;
+    border-radius: 12px;
+    padding: 18px;
+    margin: 20px 0;
+}
+
+.info-pengiriman h3 {
+    color: #a8315b;
+    margin-top: 0;
+}
+
+.info-pengiriman p {
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.halaman-pesanan .kartu-pesanan a.button {
+    display: inline-block;
+    background: #a8315b;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+}
+.halaman-pesanan .tombol-terima {
+    background: #a8315b;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.halaman-pesanan .tombol-terima:hover {
+    background: #852447;
+}
