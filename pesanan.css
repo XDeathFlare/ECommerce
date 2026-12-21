@@ -222,3 +222,17 @@
     border-radius: 8px;
     padding: 12px 20px;
 }
+.halaman-pesanan .tombol-terima {
+    background: #a8315b;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.halaman-pesanan .tombol-terima:hover {
+    background: #852447;
+}

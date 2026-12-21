@@ -14,6 +14,9 @@ if (($_SESSION['role'] ?? '') !== 'customer') {
 require __DIR__ . '/koneksi.php';
 
 header('Cache-Control: no-store');
+if (empty($_SESSION['csrf_terima'])) {
+    $_SESSION['csrf_terima'] = bin2hex(random_bytes(32));
+}
 
 $status = [
     'semua' => 'Semua',
@@ -118,6 +121,15 @@ function rupiahPesanan($nilai): string
     <main class="container checkout">
 
         <h1>Pesanan Saya</h1>
+        <?php if (!empty($_SESSION['pesan_pelanggan'])): ?>
+
+    <div class="kartu-pesanan">
+        <?= hPesanan($_SESSION['pesan_pelanggan']) ?>
+    </div>
+
+    <?php unset($_SESSION['pesan_pelanggan']); ?>
+
+<?php endif; ?>
 
         <nav class="filter-pesanan" aria-label="Filter pesanan">
 
@@ -269,7 +281,30 @@ function rupiahPesanan($nilai): string
                     </div>
 
                 <?php endif; ?>
+                <?php if (
+    $order['status_pesanan'] === 'dikirim' &&
+    $order['status_pengiriman'] === 'dikirim'
+): ?>
 
+    <form action="terima_pesanan.php"
+          method="post"
+          onsubmit="return confirm('Apakah barang sudah kamu terima?');">
+
+        <input type="hidden"
+               name="id_transaksi"
+               value="<?= (int) $order['id_transaksi'] ?>">
+
+        <input type="hidden"
+               name="csrf_terima"
+               value="<?= hPesanan($_SESSION['csrf_terima']) ?>">
+
+        <button type="submit" class="tombol-terima">
+            Pesanan Diterima
+        </button>
+
+    </form>
+
+<?php endif; ?>
                 <?php if ($order['status_pesanan'] === 'menunggu_pembayaran'): ?>
 
                     <a class="button"
