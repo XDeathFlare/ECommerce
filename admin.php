@@ -290,6 +290,7 @@ $barangTerbaru = $koneksi->query(
 
             <div class="aksi-dashboard">
                 <a href="admin_barang.php">Kelola Barang</a>
+                <a href="admin_pesanan.php">Kelola Pesanan</a>
                 <a href="index.php">Lihat Toko ↗</a>
 
                 <form action="logout.php" method="post">
