@@ -189,9 +189,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         'email' => $pesanan['email']
                     ],
                     'callbacks' => [
-                        'finish' =>
-                            'http://localhost/ecommerce_kelompok/'
-                            . 'bayar_midtrans.php?id=' . $id
+                       'finish' =>
+    rtrim($configKoneksi['app_base_url'] ?? 'http://localhost/ecommerce_kelompok', '/')
+    . '/bayar_midtrans.php?id=' . $id
                     ]
                 ]);
 

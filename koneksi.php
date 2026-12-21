@@ -3,11 +3,16 @@
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 try {
+    $configKoneksi = is_file(__DIR__ . '/config_lokal.php')
+    ? require __DIR__ . '/config_lokal.php'
+    : [];
+
+$namaDatabase = $configKoneksi['db_name'] ?? 'toko_pakaian';
     $koneksi = new mysqli(
         "localhost",
         "root",
         "",
-        "toko_pakaian",
+        $namaDatabase,
         3306
     );
 
