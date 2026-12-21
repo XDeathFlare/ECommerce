@@ -25,6 +25,9 @@ if (!$stmt->get_result()->fetch_assoc()) {
 $stmt->close();
 
 header('Cache-Control: no-store');
+if (empty($_SESSION['csrf_batal'])) {
+    $_SESSION['csrf_batal'] = bin2hex(random_bytes(32));
+}
 
 function aman($nilai) {
     return htmlspecialchars((string) $nilai, ENT_QUOTES, 'UTF-8');
@@ -220,6 +223,12 @@ while ($item = $hasilDetail->fetch_assoc()) {
 <main>
 
     <h1>Kelola Pesanan</h1>
+    <?php if (!empty($_SESSION['pesan_admin'])): ?>
+    <div class="kartu">
+        <?= aman($_SESSION['pesan_admin']) ?>
+    </div>
+    <?php unset($_SESSION['pesan_admin']); ?>
+<?php endif; ?>
 
     <p>Total pesanan: <?= $pesanan->num_rows ?></p>
 
@@ -354,7 +363,43 @@ while ($item = $hasilDetail->fetch_assoc()) {
                     </li>
                 <?php endforeach; ?>
             </ul>
+<?php if ($status === 'menunggu_pembayaran'): ?>
 
+    <form action="admin_batalkan_pesanan.php"
+          method="post"
+          onsubmit="return confirm('Yakin membatalkan pesanan ini?');">
+
+        <input type="hidden"
+               name="id_transaksi"
+               value="<?= $id ?>">
+
+        <input type="hidden"
+               name="csrf_batal"
+               value="<?= aman($_SESSION['csrf_batal']) ?>">
+
+        <p>
+            <label>
+                <input type="checkbox"
+                       name="konfirmasi"
+                       value="1"
+                       required>
+                Saya memastikan pembayaran belum diterima.
+            </label>
+        </p>
+
+        <button type="submit"
+                style="background:#b52d45;
+                       color:white;
+                       border:0;
+                       padding:12px 18px;
+                       border-radius:10px;
+                       cursor:pointer;">
+            Batalkan Pesanan
+        </button>
+
+    </form>
+
+<?php endif; ?>
         </section>
 
     <?php endwhile; ?>
