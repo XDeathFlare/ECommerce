@@ -28,6 +28,9 @@ header('Cache-Control: no-store');
 if (empty($_SESSION['csrf_batal'])) {
     $_SESSION['csrf_batal'] = bin2hex(random_bytes(32));
 }
+if (empty($_SESSION['csrf_kirim'])) {
+    $_SESSION['csrf_kirim'] = bin2hex(random_bytes(32));
+}
 
 function aman($nilai) {
     return htmlspecialchars((string) $nilai, ENT_QUOTES, 'UTF-8');
@@ -363,6 +366,60 @@ while ($item = $hasilDetail->fetch_assoc()) {
                     </li>
                 <?php endforeach; ?>
             </ul>
+            <?php if (
+    $status === 'diproses' &&
+    $order['status_pengiriman'] === 'belum_dikirim'
+): ?>
+
+    <div class="kotak">
+        <h3>Proses Pengiriman</h3>
+
+        <form action="admin_kirim_pesanan.php"
+              method="post"
+              onsubmit="return confirm('Konfirmasi pengiriman pesanan?');">
+
+            <input type="hidden"
+                   name="id_transaksi"
+                   value="<?= $id ?>">
+
+            <input type="hidden"
+                   name="csrf_kirim"
+                   value="<?= aman($_SESSION['csrf_kirim']) ?>">
+
+            <p>
+                <label for="resi-<?= $id ?>">
+                    Nomor Resi Pengiriman
+                </label>
+            </p>
+
+            <input type="text"
+                   name="no_resi"
+                   id="resi-<?= $id ?>"
+                   placeholder="Masukkan nomor resi"
+                   minlength="5"
+                   maxlength="100"
+                   required
+                   style="padding:12px;
+                          border:1px solid #ddd;
+                          border-radius:8px;
+                          width:100%;">
+
+            <p>
+                <button type="submit"
+                        style="background:#a8315b;
+                               color:white;
+                               border:0;
+                               padding:12px 18px;
+                               border-radius:10px;
+                               cursor:pointer;">
+                    Kirim Pesanan
+                </button>
+            </p>
+
+        </form>
+    </div>
+
+<?php endif; ?>
 <?php if ($status === 'menunggu_pembayaran'): ?>
 
     <form action="admin_batalkan_pesanan.php"
