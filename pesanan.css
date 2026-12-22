@@ -236,3 +236,119 @@
 .halaman-pesanan .tombol-terima:hover {
     background: #852447;
 }
+/* Penyempurnaan tampilan dan responsivitas */
+
+.halaman-pesanan::before {
+    position: fixed;
+    inset: 0;
+    height: auto;
+    z-index: -1;
+
+    background:
+        linear-gradient(
+            rgba(255, 243, 246, 0.30),
+            rgba(255, 243, 246, 0.40)
+        ),
+        url("assets/images/background_butik.png")
+        center / cover no-repeat;
+}
+
+.halaman-pesanan .checkout section {
+    box-shadow: 0 6px 24px rgba(80, 35, 50, 0.08);
+}
+.checkout h1 {
+    color: #86274c;
+    margin-bottom: 24px;
+}
+
+.checkout a.button {
+    display: inline-block;
+    background: #a8315b;
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.checkout a.button:hover,
+.checkout button:hover {
+    background: #852447;
+}
+
+.checkout input[type="radio"],
+.checkout input[type="checkbox"] {
+    width: auto;
+}
+
+/* Tampilan khusus HP */
+
+@media (max-width: 600px) {
+    .checkout {
+        padding-block: 24px 40px;
+    }
+
+    .checkout h1 {
+        font-size: 30px;
+    }
+
+    .checkout section {
+        padding: 16px;
+    }
+
+    .kartu-pesanan header {
+        flex-direction: column;
+    }
+
+    .filter-pesanan {
+        gap: 8px;
+    }
+
+    .filter-pesanan a {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .checkout a.button,
+    .checkout button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .kartu-pesanan dl {
+        gap: 8px;
+        font-size: 14px;
+    }
+}
+.checkout-berhasil h2 {
+    color: #226a38;
+    margin-bottom: 16px;
+}
+
+.checkout-berhasil p {
+    overflow-wrap: anywhere;
+}
+
+.aksi-checkout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-top: 24px;
+}
+/* Background butik transparan */
+
+body.halaman-butik {
+    min-height: 100vh;
+    background:
+        linear-gradient(
+            rgba(255, 248, 251, 0.78),
+            rgba(255, 248, 251, 0.85)
+        ),
+        url("assets/images/background_butik.png")
+        center / cover no-repeat fixed;
+}
+
+body.halaman-butik main {
+    background: transparent;
+}

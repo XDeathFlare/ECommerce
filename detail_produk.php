@@ -73,7 +73,7 @@ unset($_SESSION['pesan_keranjang']);
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="halaman-butik">
 
     <div class="topbar">
         CL COLLECTION — YOUR STYLE, YOUR STORY
@@ -113,24 +113,40 @@ unset($_SESSION['pesan_keranjang']);
 
         <div class="detail-layout">
             <section class="detail-gallery" aria-label="Foto produk">
-                <?php if ($fotoProduk): ?>
-                    <?php foreach ($fotoProduk as $foto): ?>
+    <?php if ($fotoProduk): ?>
+
+        <img
+            id="foto-utama"
+            class="detail-photo"
+            src="<?= aman($fotoProduk[0]['url_gambar']) ?>"
+            alt="<?= aman($barang['nama_barang']) ?>"
+        >
+
+        <?php if (count($fotoProduk) > 1): ?>
+            <div class="foto-thumbnail-list">
+                <?php foreach ($fotoProduk as $i => $foto): ?>
+                    <button
+                        type="button"
+                        class="foto-thumbnail <?= $i === 0 ? 'aktif' : '' ?>"
+                        aria-label="Lihat foto <?= $i + 1 ?>"
+                        aria-pressed="<?= $i === 0 ? 'true' : 'false' ?>"
+                    >
                         <img
-                            class="detail-photo"
-                            src="<?= aman($foto["url_gambar"]) ?>"
-                            alt="<?= aman($barang["nama_barang"]) ?>"
+                            src="<?= aman($foto['url_gambar']) ?>"
+                            alt=""
                         >
-                    <?php endforeach; ?>
-                <?php else: ?>
-                    <div class="detail-placeholder">
-                        <img
-                            src="assets/images/logo.png"
-                            alt="CL Collection"
-                        >
-                        <p>Foto produk belum tersedia</p>
-                    </div>
-                <?php endif; ?>
-            </section>
+                    </button>
+                <?php endforeach; ?>
+            </div>
+        <?php endif; ?>
+
+    <?php else: ?>
+        <div class="detail-placeholder">
+            <img src="assets/images/logo.png" alt="CL Collection">
+            <p>Foto produk belum tersedia</p>
+        </div>
+    <?php endif; ?>
+</section>
 
             <section class="detail-content">
                 <span class="eyebrow">
@@ -358,5 +374,27 @@ unset($_SESSION['pesan_keranjang']);
         </div>
     </footer>
 
+    <script>
+(() => {
+    const fotoUtama = document.getElementById('foto-utama');
+    const thumbnails = document.querySelectorAll('.foto-thumbnail');
+
+    if (!fotoUtama) return;
+
+    thumbnails.forEach(tombol => {
+        tombol.addEventListener('click', () => {
+            fotoUtama.src = tombol.querySelector('img').src;
+
+            thumbnails.forEach(item => {
+                item.classList.remove('aktif');
+                item.setAttribute('aria-pressed', 'false');
+            });
+
+            tombol.classList.add('aktif');
+            tombol.setAttribute('aria-pressed', 'true');
+        });
+    });
+})();
+</script>
 </body>
 </html>

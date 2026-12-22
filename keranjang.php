@@ -232,7 +232,7 @@ foreach ($isiKeranjang as $item) {
 }
     </style>
 </head>
-<body>
+<body class="halaman-butik">
     <div class="topbar">
         CL COLLECTION — YOUR STYLE, YOUR STORY
     </div>

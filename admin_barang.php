@@ -479,6 +479,11 @@ $semuaBarang = $daftar->get_result();
         <section class="kb-panel">
             <h2>Edit Barang</h2>
             <p>
+    <a href="admin_foto_barang.php?id=<?= (int) $id ?>">
+        Kelola Foto Produk
+    </a>
+</p>
+            <p>
             <a
             class="kb-tombol"
             href="admin_tambah_varian.php?id=<?= (int) $barang['id_barang'] ?>"

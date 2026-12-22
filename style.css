@@ -262,12 +262,16 @@ select:focus-visible {
     display: flex;
     align-items: center;
     justify-content: center;
-    aspect-ratio: 4 / 5;
-    padding: 24px;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    padding: 0;
+    overflow: hidden;
     background: #fbf1f5;
+    box-sizing: border-box;
 }
 
 .product-image img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: contain;
@@ -275,7 +279,7 @@ select:focus-visible {
 
 .product-image.placeholder img {
     max-width: 130px;
-    max-height: 150px;
+    max-height: 130px;
     opacity: 0.55;
 }
 
@@ -1080,4 +1084,69 @@ select {
     border-radius: 12px;
     background: #fff0f5;
     color: #842745;
+}
+/* Background butik transparan */
+
+body.halaman-butik {
+    min-height: 100vh;
+    background:
+        linear-gradient(
+            rgba(255, 248, 251, 0.78),
+            rgba(255, 248, 251, 0.85)
+        ),
+        url("assets/images/background_butik.png")
+        center / cover no-repeat fixed;
+}
+
+body.halaman-butik main {
+    background: transparent;
+}
+/* Galeri foto detail produk */
+
+.detail-gallery .detail-photo {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    max-height: none;
+    object-fit: contain;
+    border-radius: 16px;
+}
+
+.foto-thumbnail-list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.foto-thumbnail {
+    padding: 3px;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    background: white;
+    cursor: pointer;
+    overflow: hidden;
+    transition: border-color 0.2s;
+}
+
+.foto-thumbnail img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+.foto-thumbnail:hover,
+.foto-thumbnail.aktif {
+    border-color: #a8315b;
+}
+
+.foto-thumbnail:focus-visible {
+    outline: 2px solid #86274c;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .foto-thumbnail-list {
+        gap: 6px;
+    }
 }

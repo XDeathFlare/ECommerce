@@ -203,12 +203,21 @@ $tarif = $state['tarif'] ?? null;
     <?php endif; ?>
 
     <?php if ($invoice !== ''): ?>
-        <section>
-            <h2>Pesanan berhasil dibuat</h2>
-            <p>Nomor invoice <strong><?= hCheckout($invoice) ?></strong></p>
-            <p>Status pesanan <strong>Menunggu pembayaran</strong></p>
-            <a href="pesanan_saya.php">Lihat Pesanan Saya</a>
-        </section>
+    <section class="checkout-berhasil">
+        <h2>Pesanan berhasil dibuat!</h2>
+        <p>Nomor invoice: <strong><?= hCheckout($invoice) ?></strong></p>
+        <p>Status pesanan: <strong>Menunggu pembayaran</strong></p>
+
+        <div class="aksi-checkout">
+            <a class="button" href="pesanan_saya.php?status=menunggu_pembayaran">
+                Lanjut ke Pembayaran
+            </a>
+
+            <a href="katalog.php">
+                Lanjut Belanja
+            </a>
+        </div>
+    </section>
     <?php elseif ($ringkasan !== null): ?>
         <section>
             <h2>Ringkasan belanja</h2>
